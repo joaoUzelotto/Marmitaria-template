@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marmitas — Comida caseira</title>
+
+  <style>
+    :root {
+      --fundo: #faf9f5;
+      --branco: #fff;
+      --verde: #254f35;
+      --verde-claro: #eaf1e5;
+      --texto: #28332b;
+      --suave: #667064;
+      --borda: #e0e5dc;
+      --laranja: #b9683c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: Arial, sans-serif;
+    }
+
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    button:focus-visible,
+    a:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--laranja);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: var(--branco);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .cabecalho {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .marca {
+      font: bold 34px Georgia, serif;
+      color: var(--verde);
+      text-decoration: none;
+    }
+
+    .marca span { color: var(--laranja); }
+
+    .atalho {
+      background: var(--verde-claro);
+      color: var(--verde);
+      padding: 12px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .apresentacao {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 50px 0;
+    }
+
+    .etiqueta {
+      color: var(--laranja);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font: 52px/1.13 Georgia, serif;
+      letter-spacing: -1.5px;
+      margin: 20px 0;
+    }
+
+    h1 em { color: var(--verde); }
+
+    .apresentacao p {
+      color: var(--suave);
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .foto-destaque {
+      display: block;
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .botao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      background: var(--verde);
+      color: var(--branco);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .botao:hover:not(:disabled) {
+      filter: brightness(1.15);
+    }
+
+    .botao:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .beneficios {
+      background: var(--verde-claro);
+      color: var(--verde);
+      padding: 22px 0;
+    }
+
+    .beneficios .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .titulo-cardapio { padding-top: 40px; }
+
+    h2 {
+      font: 32px Georgia, serif;
+      margin: 12px 0;
+    }
+
+    .aviso {
+      color: var(--suave);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 26px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .produto, .carrinho {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .foto-produto {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .conteudo { padding: 18px; }
+
+    .conteudo h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .conteudo p {
+      margin: 0;
+      min-height: 65px;
+      color: var(--suave);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .preco-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .preco {
+      color: var(--verde);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .adicionar {
+      border: 0;
+      border-radius: 7px;
+      background: var(--verde-claro);
+      color: var(--verde);
+      padding: 10px 12px;
+      font-weight: bold;
+    }
+
+    .carrinho {
+      position: sticky;
+      top: 20px;
+      scroll-margin-top: 20px;
+    }
+
+    .carrinho h3 {
+      margin: 0;
+      padding: 22px;
+      border-bottom: 1px solid var(--borda);
+      color: var(--verde);
+    }
+
+    .itens { padding: 0 20px; }
+
+    .vazio {
+      padding: 25px 0;
+      color: var(--suave);
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .item-titulo {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .quantidade {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      background: var(--verde-claro);
+      color: var(--verde);
+    }
+
+    .quantidade button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: var(--verde);
+      font-size: 20px;
+    }
+
+    .detalhes { padding: 20px; }
+
+    label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      margin: 10px 0 20px;
+      padding: 12px;
+      border: 1px solid var(--borda);
+      border-radius: 7px;
+      background: var(--fundo);
+      resize: vertical;
+      font-size: 13px;
+    }
+
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .total {
+      border-top: 1px dashed var(--borda);
+      padding-top: 18px;
+    }
+
+    .total strong {
+      color: var(--verde);
+      font-size: 24px;
+    }
+
+    #finalizar { width: 100%; }
+
+    footer {
+      margin-top: 50px;
+      border-top: 1px solid var(--borda);
+      padding: 30px 0;
+      color: var(--suave);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    dialog {
+      width: min(480px, calc(100% - 32px));
+      max-height: 85vh;
+      overflow-y: auto;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      background: var(--fundo);
+      color: var(--texto);
+      padding: 25px;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, .5); }
+
+    .fechar-linha {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .fechar {
+      border: 0;
+      background: var(--verde-claro);
+      color: var(--verde);
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    #resumo {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 14px/1.8 Arial, sans-serif;
+      background: var(--verde-claro);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    #status {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--verde);
+    }
+
+    @media (max-width: 800px) {
+      .apresentacao, .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .apresentacao {
+        padding: 35px 0;
+        gap: 25px;
+      }
+
+      h1 { font-size: 43px; }
+      .foto-destaque { height: 320px; }
+      .carrinho { position: static; }
+
+      .beneficios .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .produtos { gap: 12px; }
+      .foto-produto { height: 150px; }
+      .conteudo { padding: 13px; }
+      .conteudo h3 { font-size: 16px; }
+
+      .conteudo p {
+        font-size: 12px;
+        min-height: 100px;
+      }
+
+      .marca { font-size: 29px; }
+      .atalho { padding: 10px; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container cabecalho">
+      <a href="#" class="marca">marmitas<span>.</span></a>
+
+      <a href="#pedido" class="atalho">
+        🛍️ Meu pedido (<span id="contador">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container apresentacao">
+      <div>
+        <span class="etiqueta">FEITO COM CARINHO</span>
+
+        <h1>
+          Comida de verdade.<br>
+          Com gostinho de <em>casa.</em>
+        </h1>
+
+        <p>
+          Marmitas caprichadas, ingredientes frescos e aquele
+          tempero caseiro para deixar seu dia mais gostoso.
+        </p>
+
+        <a href="#cardapio" class="botao">
+          Escolher minha marmita ↓
+        </a>
+      </div>
+
+      <img
+        class="foto-destaque"
+        src="/Fotos das marmitas/destaque.webp"
+        alt="Marmita de frango com arroz, feijão, salada e legumes"
+        width="1024"
+        height="1024"
+        fetchpriority="high"
+      >
+    </section>
+
+    <section class="beneficios" aria-label="Nossos diferenciais">
+      <div class="container">
+        <span>🍲 Comida fresquinha</span>
+        <span>🥬 Ingredientes selecionados</span>
+        <span>💚 Tempero de casa</span>
+        <span>🛍️ Pedido simples</span>
+      </div>
+    </section>
+
+    <section class="container" id="cardapio">
+      <div class="titulo-cardapio">
+        <span class="etiqueta">ESCOLHA SEU FAVORITO</span>
+        <h2>O que vai ser hoje?</h2>
+        <p class="aviso">
+          Marmitas genéricas com preços entre R$ 15 e R$ 25.
+        </p>
+      </div>
+
+      <div class="layout">
+        <div>
+          <div class="produtos" id="produtos"></div>
+
+          <p class="aviso">
+            Cardápio demonstrativo. Fotos ilustrativas geradas por IA.
+          </p>
+        </div>
+
+        <aside class="carrinho" id="pedido">
+          <h3>🛍️ Meu pedido</h3>
+
+          <div
+            class="itens"
+            id="itens"
+            aria-live="polite"
+          ></div>
+
+          <div class="detalhes">
+            <label for="observacao">
+              Alguma observação? (opcional)
+            </label>
+
+            <textarea
+              id="observacao"
+              maxlength="500"
+              placeholder="Ex.: sem cebola, por favor."
+            ></textarea>
+
+            <div class="linha">
+              <span>Entrega</span>
+              <span>A combinar</span>
+            </div>
+
+            <div class="linha total">
+              <b>Total dos produtos</b>
+              <strong id="total">R$ 0,00</strong>
+            </div>
+
+            <button
+              type="button"
+              class="botao"
+              id="finalizar"
+              disabled
+            >
+              Finalizar compra →
+            </button>
+
+            <p class="aviso">
+              Confira o resumo antes de finalizar.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Marmitas — Comida de verdade, feita com carinho.
+    </div>
+  </footer>
+
+  <dialog id="janela" aria-labelledby="titulo-resumo">
+    <div class="fechar-linha">
+      <button type="button" class="fechar" id="fechar">
+        Fechar ✕
+      </button>
+    </div>
+
+    <h2 id="titulo-resumo">Seu pedido está montado!</h2>
+    <p class="aviso">Confira os itens abaixo.</p>
+
+    <pre id="resumo"></pre>
+
+    <p class="aviso">
+      Esta é uma prévia. Nenhum pedido foi enviado e nenhum
+      pagamento foi cobrado. Sem conexão com WhatsApp.
+    </p>
+
+    <button type="button" class="botao" id="copiar">
+      Copiar resumo do pedido
+    </button>
+
+    <p id="status" role="status"></p>
+  </dialog>
+
+  <script src="/script.js">
+  </script>
+</body>
+</html>
